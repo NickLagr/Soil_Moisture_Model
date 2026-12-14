@@ -1,0 +1,23 @@
+# R
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Ruserdata
+.Rproj.user/
+*.Rproj
+.httr-oauth
+.Renviron
+
+# model results (folder is kept, content is not tracked)
+output/*
+!output/.gitkeep
+
+# copyrighted course material, never commit
+*.pdf
+
+# operating system and Office files
+.DS_Store
+Thumbs.db
+desktop.ini
+~$*
