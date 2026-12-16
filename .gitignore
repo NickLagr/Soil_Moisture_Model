@@ -15,9 +15,13 @@ output/*
 
 # copyrighted course material, never commit
 *.pdf
+Literature/
 
 # operating system and Office files
 .DS_Store
 Thumbs.db
 desktop.ini
 ~$*
+
+# local file list, never commit
+archive_filelist.csv
