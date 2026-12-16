@@ -1,0 +1,12 @@
+texture_class,theta_sat,psi_sat_mm,b,in_bonan_table_9_2
+sand,0.395,-121,4.05,TRUE
+loamy sand,0.410,-90,4.38,FALSE
+sandy loam,0.435,-218,4.90,TRUE
+silt loam,0.485,-786,5.30,FALSE
+loam,0.451,-478,5.39,TRUE
+sandy clay loam,0.420,-299,7.12,FALSE
+silty clay loam,0.477,-356,7.75,FALSE
+clay loam,0.476,-630,8.52,TRUE
+sandy clay,0.426,-153,10.4,FALSE
+silty clay,0.492,-490,10.4,FALSE
+clay,0.482,-405,11.4,TRUE

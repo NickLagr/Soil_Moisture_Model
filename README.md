@@ -32,6 +32,7 @@ main.R                 # sources everything, runs the hourly loop
 R/
   settings.R           # how the model runs: layers, time period, starting values, approach switch
   parameters.R         # physical values: soil, roots, constants
+  soil_hydraulic_parameters.R  # theta_sat, theta_fc, theta_wp per layer (texture class table)
   forcing.R            # reads the weather data
   infiltration.R       # infiltration and runoff
   evapotranspiration.R # splits water loss into evaporation and transpiration
@@ -72,6 +73,7 @@ output/                # model results (not tracked by git)
 1. Open the project folder in RStudio.
 2. Put the forcing data into `data/` (format: see `data/README.md`).
 3. Fill in `R/settings.R` and `R/parameters.R`.
+   The soil water parameters (saturation, field capacity, wilting point) are calculated for the chosen layers from the soil texture and the class table of Clapp & Hornberger (1978).
 4. Run `main.R`.
 
 ## How we work with git
