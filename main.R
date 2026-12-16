@@ -1,6 +1,7 @@
 # main.R -----------------------------------------------------------------
 # Runs the soil moisture model: loads settings, parameters and forcing,
-# then runs the hourly loop in the agreed order (see README).
+# then runs the hourly loop in the agreed order (see README), updating the
+# storage step by step.
 # All water fluxes are in mm h-1, water stored per layer in mm.
 
 source("R/settings.R")
@@ -33,36 +34,47 @@ results <- list(
 )
 
 for (t in seq_len(n_hours)) {
+  # Step by step: after every process the storage is updated, so the next
+  # process sees the new state and no water can be taken twice.
+  storage_start <- storage
+
   # 1. forcing for this hour
   f <- get_forcing(forcing, t)
 
-  # 2. infiltration and runoff
+  # 2. infiltration and runoff (into layer 1)
   inf <- calc_infiltration(f$precipitation, storage, parameters, settings)
+  storage[1] <- storage[1] + inf$infiltration * settings$dt
 
-  # 3. evaporation (top layer) and transpiration
+  # 3. evaporation (from layer 1) and transpiration demand
   et <- calc_evapotranspiration(f$latent_heat, storage, parameters, settings)
+  storage[1] <- storage[1] - et$evaporation * settings$dt
 
-  # 4. root uptake per layer
+  # 4. root uptake per layer (actual transpiration = sum of root uptake)
   uptake <- calc_root_uptake(et$transpiration, storage, parameters, settings)
+  storage <- storage - uptake * settings$dt
 
-  # 5. water movement between layers and drainage
+  # 5. water movement between layers (top to bottom) and drainage
+  #    flux[i] = from layer i to layer i + 1, flux[n_layers] = drainage
   flux <- calc_water_movement(storage, parameters, settings)
+  storage <- storage - flux * settings$dt + c(0, flux[-n_layers]) * settings$dt
 
-  # 6. update the water stored per layer
-  #    TODO (together): combine infiltration, evaporation, root uptake and the
-  #    layer fluxes into the change of storage in every layer for this hour
+  # check this hour: water balance and storage limits
+  check_hour(t, storage_start, storage,
+             water_in  = inf$infiltration,
+             water_out = et$evaporation + sum(uptake) + flux[n_layers],
+             parameters, settings)
 
-  # 7. soil temperature (uses the updated water content)
+  # 6. soil temperature (uses the updated water content)
   temperature <- calc_soil_temperature(temperature, storage, f$radiation, parameters, settings)
 
-  # 8. store results
+  # 7. store results
   results$storage[t, ]     <- storage
   results$theta[t, ]       <- storage / settings$layer_thickness
   results$temperature[t, ] <- temperature
   results$root_uptake[t, ] <- uptake
   results$layer_flux[t, ]  <- flux
   results$fluxes[t, ]      <- c(inf$infiltration, inf$runoff, et$evaporation,
-                                et$transpiration, flux[n_layers])
+                                sum(uptake), flux[n_layers])
 }
 
 check_water_balance(results, settings)
