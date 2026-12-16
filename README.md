@@ -47,23 +47,26 @@ output/                # model results (not tracked by git)
 1. **Units:** all water fluxes in **mm per hour (mm h⁻¹)**. Water stored in a layer in **mm**; volumetric water content (m³ m⁻³) = stored water / layer thickness.
 2. **State variables:** water stored per layer (mm, a vector with one value per layer) and soil temperature per layer (°C). Only `main.R` updates them.
 3. **Process files only define functions.** Sourcing them must not run anything.
-4. **Every process function** takes the current state, this hour's forcing and the parameters/settings, and **returns fluxes** (mm h⁻¹). Functions never change global variables.
-5. **Order of the processes within one hour** is fixed in `main.R`:
+4. **Every process function** takes the current state, this hour's forcing and the parameters/settings, and **returns fluxes** (mm h⁻¹). Functions never change global variables. This also holds for `R/water_movement.R`: it returns the flux at every layer boundary, never updated storage, so the bucket model can later be swapped for a Darcy version without changing anything else.
+5. **Order of the processes within one hour** is fixed in `main.R`, and the **storage is updated step by step** (after every process), so the next process sees the new state and no water can be taken twice:
    1. read this hour's forcing
-   2. infiltration and runoff
-   3. evaporation (top layer) and transpiration
-   4. root uptake per layer
-   5. water movement between layers and drainage
-   6. update the water stored per layer
+   2. infiltration and runoff → update layer 1
+   3. evaporation (top layer) and transpiration demand → update layer 1
+   4. root uptake per layer → update all layers
+   5. water movement between layers and drainage → update all layers
+   6. check the hour (water balance, storage limits)
    7. soil temperature
    8. store results
-6. **Layers are numbered from the top** (layer 1 = top layer).
+6. **Layers are numbered from the top** (layer 1 = top layer). Number and thickness of layers are set only in `R/settings.R`; no other file may assume a fixed number of layers.
+7. **Bucket model drains from top to bottom, layer by layer:** water spilling out of a layer is added to the layer below before that layer is checked, so water can pass several layers within one hour.
+8. **Sub-steps:** `settings$n_substeps` sets how often water movement is calculated within one hour (bucket: 1; the Darcy version will need more). Fluxes are always reported as the mean over the hour.
 
 ## Output
 - **Soil moisture per layer, every hour** (stored water in mm and volumetric water content).
 - **Fluxes every hour** (mm h⁻¹): infiltration, runoff, evaporation, transpiration, root uptake per layer, flux between layers, drainage.
 - **Soil temperature per layer, every hour.**
-- **Water balance check:** change in storage = infiltration − evaporation − root uptake − drainage (must be ~0).
+- **Water balance check every hour** (`check_hour()` in `R/output.R`): change in storage = infiltration − evaporation − root uptake − drainage, and storage stays between 0 and saturation. A warning names the hour if not.
+- **Water balance check for the whole run** (`check_water_balance()`).
 
 ## How to run
 1. Open the project folder in RStudio.

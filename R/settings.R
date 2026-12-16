@@ -4,11 +4,14 @@
 
 settings <- list(
   # column set-up: layer thickness in mm, layer 1 = top layer
+  # (number and thickness of layers are set only here; nothing else may assume 3 layers)
   # (from the draft: 0-12 cm, 12-24 cm, 24-36 cm; bottom layer possibly to 50 cm)
   layer_thickness = c(120, 120, 120),   # mm
 
   # time
   dt          = 1,                      # time step in hours
+  n_substeps  = 1,                      # sub-steps per hour for water movement
+                                        # (bucket: 1; Darcy will need more for stability)
   start_time  = NA,                     # TODO: first hour of the simulation
   end_time    = NA,                     # TODO: last hour of the simulation
 
