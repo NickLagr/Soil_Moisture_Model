@@ -54,13 +54,4 @@ remap.root.distribution <- function(output_boundaries, beta){
   return(output_data)
   
 }
-  
-# Example data
 
-input_datapoint_x <- c(0, 20, 40, 50) # Independent Variable i.e. soil depth
-input_datapoint_y <- c(20, 40, 20) # Dependent Variable
-output_boundaries <- c(0, 5, 20, 30, 40, 50) # Boundary between each soil layer
-
-# test
-
-remap.root.distribution(output_boundaries,0.93)
