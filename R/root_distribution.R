@@ -1,9 +1,28 @@
 
+# root_distribution.R ----------------------------------------------------
+# Share of the fine roots in every soil layer.
+#
+# Equation of Gale & Grigal (1987): Y = 1 - beta^d
+#   Y = share of all roots between the soil surface and depth d (0 to 1)
+#   d = depth in cm
+# The share of one layer is Y at its bottom minus Y at its top.
+#
+# Input:  output_boundaries = depths of the layer boundaries in cm, from top to
+#                             bottom, starting at 0 (e.g. c(0, 12, 24, 36))
+#         beta = shape of the root profile, between 0 and 1 (no unit);
+#                a higher beta means more roots in deeper soil
+# Output: data frame with one row per layer: x1 and x2 (top and bottom, cm),
+#         interval.length (cm), root_fraction (sum over all layers = 1)
+#
+# Assumption: the equation also gives some roots below the lowest layer (e.g. with three layers: 7 % below
+# 36 cm for beta = 0.93). The model has no soil there, so this share is spread over
+# the model layers in proportion to their own share of the roots.
+# All transpiration is then taken from the model layers, and none from the soil below.
+#
+# Source: Gale, M. R. & Grigal, D. F. (1987): Vertical root distributions of
+# northern tree species in relation to successional status. Canadian Journal of
+# Forest Research 17, 829-834.
 
-# Create function to interpolate between data points
-# Note: assumes a linear curve between data points
-# Should work for all static depth-dependent parameters e.g. FC and Wilting Point
-# Function will accept intervals in the form of boundaries
 remap.root.distribution <- function(output_boundaries, beta){
   # 1) Validate data input ----
   
