@@ -5,6 +5,7 @@
 # All water fluxes are in mm h-1, water stored per layer in mm.
 
 source("R/settings.R")
+source("R/soil_hydraulic_parameters.R")
 source("R/parameters.R")
 source("R/forcing.R")
 source("R/infiltration.R")
