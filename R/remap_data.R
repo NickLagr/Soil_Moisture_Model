@@ -213,14 +213,4 @@ remap.data <- function(x, y, output_boundaries, data_type = "point" ) {
   
   return(output_data)
   
-} 
-
-# Example data
-
-input_datapoint_x <- c(0, 20, 40, 50) # Independent Variable i.e. soil depth
-input_datapoint_y <- c(20, 40, 20) # Dependent Variable
-output_boundaries <- c(0, 5, 20, 30, 40) # Boundary between each soil layer
-
-# test
-remap.data(input_datapoint_x, input_datapoint_y, output_boundaries, data_type = "interval")
-
+}
