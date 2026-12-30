@@ -21,7 +21,7 @@
 
 MM_PER_KPA <- 1000 / 9.8   # Bonan states that 1 mm of water column equals 9.8 Pa, 
                            # so 1 kPa = 1000 Pa = 1000 / 9.8 mm. The script needs this because the settings give field capacity
-                           # in kPa (−33), while the Clapp & Hornberger table gives the potential at saturation in mm. Multiplying converts one to the other: −33 kPa × 102 ≈ −3367 mm.
+                           # in kPa (-33), while the Clapp & Hornberger table gives the potential at saturation in mm. Multiplying converts one to the other: -33 kPa x 102 = about -3367 mm.
 WILTING_POINT_KPA <- -1500 # matric potential at the permanent wilting point, kPa (Bonan Ch. 9: suction of 150,000 mm).
 
 
@@ -74,7 +74,7 @@ average_profile_to_layers <- function(profile, layer_thickness) {
   columns <- c("sand_gkg", "silt_gkg", "clay_gkg", "bulk_density_gcm3", "corg_gkg") # Each of the layers needs this information
   averaged <- matrix(NA, nrow(layers), length(columns), dimnames = list(NULL, columns)) # Create an empty table to be filled by the following loops
 
-# Originally iÌ had the ID here to sort by midpoint; but using AI I came up with a more elegant solution: a weighted mean
+# Originally I had the ID here to sort by midpoint; but using AI I came up with a more elegant solution: a weighted mean
 #
 # for (i in seq_len(nrow(layers))) {
 #    # the measured depth that contains the midpoint of layer i
@@ -90,7 +90,7 @@ average_profile_to_layers <- function(profile, layer_thickness) {
     overlap <- pmax(overlap, 0) # from the above substraction there are some negative results: where its negative there is no overlap. They can be set to 0 with this term.
     # The following is an error catcher: It would trigger if, say, a layer went from 50 to 70 cm:
     # the profile ends at 60 cm, so the overlaps add up to 10 cm, not 20. 
-    # Without the check, the function would silently return the values of the 50–60 sample as if they described the whole layer.
+    # Without the check, the function would silently return the values of the 50-60 sample as if they described the whole layer.
     if (abs(sum(overlap) - layer_thickness[i] / 10) > 1e-6) {
       stop("layer ", i, " (", layers$top_cm[i], "-", layers$bottom_cm[i],
            " cm) is not fully covered by the soil profile data (",
