@@ -31,6 +31,10 @@ WILTING_POINT_KPA <- -1500 # matric potential at the permanent wilting point, kP
 # Input:  layer_thickness in mm, layer 1 = top (settings$layer_thickness)
 # Output: data frame with top_cm, bottom_cm, mid_cm (one row per layer)
 layer_depths <- function(layer_thickness) {
+  # check adopted from Desmond's remap.data()
+  stopifnot("every layer must be thicker than 0 mm" =
+              is.numeric(layer_thickness) && all(is.finite(layer_thickness)) &&
+              all(layer_thickness > 0))
   bottom_cm <- cumsum(layer_thickness) / 10
   top_cm    <- bottom_cm - layer_thickness / 10
   data.frame(top_cm = top_cm, bottom_cm = bottom_cm, mid_cm = (top_cm + bottom_cm) / 2)
@@ -47,6 +51,11 @@ read_soil_profile <- function(path) {
   missing <- setdiff(needed, names(profile))
   if (length(missing) > 0) {
     stop("soil profile file has no column: ", paste(missing, collapse = ", "))
+  }
+  # check adopted from Desmond's remap.data()
+  incomplete <- needed[colSums(is.na(profile[needed])) > 0]
+  if (length(incomplete) > 0) {
+    stop("soil profile file has missing values in: ", paste(incomplete, collapse = ", "))
   }
   profile
 }
