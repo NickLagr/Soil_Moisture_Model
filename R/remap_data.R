@@ -53,6 +53,15 @@ remap.data <- function(x, y, output_boundaries, data_type = "point" ) {
       all(diff(output_boundaries) > 0)
   ) 
   
+  # Warn if an output layer reaches beyond the input data. There the function uses
+  # the closest value (see step 3), which is an assumption and not a measurement.
+  
+  if (min(output_boundaries) < x[1] || max(output_boundaries) > tail(x, 1)) {
+    warning("output layers (", min(output_boundaries), "-", max(output_boundaries),
+            " cm) reach beyond the data (", x[1], "-", tail(x, 1),
+            " cm); the closest value is used there")
+  }
+  
   # 2) Create data frame for output data ----
   
   n_output_segments <- length(output_boundaries) - 1
