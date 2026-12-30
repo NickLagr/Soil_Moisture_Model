@@ -34,5 +34,9 @@ method `"class_table"` in `R/soil_hydraulic_parameters.R`.
 
 The column `in_bonan_table_9_2` marks the five classes that are printed in
 Bonan, Table 9.2. The sandy clay loam row agrees with review question 7 of
-that chapter. **The other five rows still have to be checked against the
-original paper.**
+that chapter. All 11 rows were compared with two sources that reprint the table
+of Clapp & Hornberger (1978), and they agree:
+- Tarboton (2003), Rainfall-Runoff Processes, Chapter 4, Table 1:
+  https://hydrology.usu.edu/rrp/pdfs/ch4.pdf
+- GEWEX/ISMC SoilWat slides (2017):
+  https://www.gewexevents.org/wp-content/uploads/GLASS2017_SoilWat.pdf
