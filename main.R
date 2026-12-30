@@ -6,6 +6,7 @@
 
 source("R/settings.R")
 source("R/soil_hydraulic_parameters.R")
+source("R/root_distribution.R")
 source("R/parameters.R")
 source("R/forcing.R")
 source("R/infiltration.R")

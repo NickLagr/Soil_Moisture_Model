@@ -33,6 +33,7 @@ R/
   settings.R           # how the model runs: layers, time period, starting values, approach switch
   parameters.R         # physical values: soil, roots, constants
   soil_hydraulic_parameters.R  # theta_sat, theta_fc, theta_wp per layer (texture class table)
+  root_distribution.R  # share of the roots per layer (Gale & Grigal 1987)
   forcing.R            # reads the weather data
   infiltration.R       # infiltration and runoff
   evapotranspiration.R # splits water loss into evaporation and transpiration
