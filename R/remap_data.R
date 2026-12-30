@@ -35,7 +35,7 @@ remap.data <- function(x, y, output_boundaries, data_type = "point" ) {
     "Point data requires at least two measurements" =
       data_type != "point" | length(x) >= 2,
     "Interval data requires at least one interval" =
-      data_type != "intervalw" | length(y) >= 1
+      data_type != "interval" | length(y) >= 1
   )
   
   stopifnot(
