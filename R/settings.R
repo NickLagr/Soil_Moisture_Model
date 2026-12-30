@@ -24,7 +24,15 @@ settings <- list(
   initial_temperature = c(NA, NA, NA),  # TODO: soil temperature per layer at the start, °C
 
   # approach for water movement between layers: "bucket" (start) or "darcy" (later)
-  water_movement = "bucket"
+  water_movement = "bucket",
+
+  # soil water parameters (calculated in R/soil_hydraulic_parameters.R) ------
+  # from the texture class table of Clapp & Hornberger (1978), as in Bonan Table 9.2
+  field_capacity_potential = -33,       # kPa, matric potential at field capacity: -33 or -10
+
+  # input files for the soil water parameters
+  soil_profile_file = "data/soil_profile_kutsch2010.csv",   # texture, bulk density, organic C by depth
+  class_table_file  = "data/clapp_hornberger1978.csv"       # parameters by texture class
 )
 
 settings$n_layers <- length(settings$layer_thickness)

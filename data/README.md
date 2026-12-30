@@ -12,3 +12,27 @@ Expected format (one row per hour), read by `R/forcing.R`:
 | `radiation` | W m⁻² | radiation at the surface |
 
 Source of the data: _to be filled in_
+
+## Soil profile: `soil_profile_kutsch2010.csv`
+
+Soil properties by depth (0–60 cm) at the Hainich eddy covariance tower, typed
+from Table 1 in Kutsch et al. (2010): mean and standard deviation (`_sd`) of
+10 soil cores sampled in 2004. Units are in the column names (g/kg for sand,
+silt, clay, organic C, inorganic C and N).
+
+**Correction:** for 0–5 cm the paper prints a silt content of 45.9 g/kg. This
+is a printing error: the file uses 459 g/kg, so that sand + silt + clay add up
+to 1000 g/kg as in all other depths. Discussed with our teacher. The row is
+marked in the `remark` column.
+
+## Texture class table: `clapp_hornberger1978.csv`
+
+Parameters of the water retention curve by USDA texture class from Clapp &
+Hornberger (1978), Table 2: water content at saturation (`theta_sat`, m3 m-3),
+matric potential at saturation (`psi_sat_mm`, mm) and exponent `b`. Used by the
+method `"class_table"` in `R/soil_hydraulic_parameters.R`.
+
+The column `in_bonan_table_9_2` marks the five classes that are printed in
+Bonan, Table 9.2. The sandy clay loam row agrees with review question 7 of
+that chapter. **The other five rows still have to be checked against the
+original paper.**

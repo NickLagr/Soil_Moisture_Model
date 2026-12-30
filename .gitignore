@@ -25,3 +25,9 @@ desktop.ini
 
 # local file list, never commit
 archive_filelist.csv
+
+# work in progress that is not reviewed yet, never commit
+drafts/
+
+# personal notes, never commit
+CLAUDE.local.md
